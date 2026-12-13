@@ -357,6 +357,8 @@
     white-space:nowrap;
     flex-shrink:0;
   }
+.item-normal{font-size:13px;color:#6b6358;white-space:nowrap}
+
   .title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .help-btn{
     border:1.3px solid var(--forest);border-radius:14px;
@@ -685,6 +687,7 @@
     .found-list .item .item-thumb{ order:0; }
     .found-list .item .real-deal-badge{ order:2; }
     .found-list .item .item-economy{ order:2; }
+    .found-list .item .item-normal{ order:2; }
     .found-list .item .item-date{ order:3; }
     .found-list .item .item-store{ order:4; }
     .found-list .item .item-price{ order:5; margin-left:auto; }
@@ -885,7 +888,7 @@
     </div>
   </div>
 
-  <div class="build-tag">Version du calculateur : 2026-12-13 10:15</div>
+  <div class="build-tag">Version du calculateur : 2026-12-13 14:10</div>
 
 </div>
 
@@ -1878,6 +1881,24 @@ function promoCheckHTML(d){
 }
 
 function lbTxt(d){ return d.unit === 'kg' ? ` · ${(d.price / 2.20462).toFixed(2)} $/lb` : ''; }
+// « Prix normal » à côté d'un spécial : permet de voir la différence. Sources, par ordre de fiabilité :
+// 1) l'économie annoncée par la circulaire (prix normal = prix + économie) ; 2) l'historique réel (médiane / moyenne des relevés).
+function normalPriceHTML(d){
+  const fmt = n => n.toFixed(2).replace('.', ',') + ' $';
+  const shelfStr = extractDisplayedPrice(d.format);
+  const shelf = shelfStr ? parseFloat(String(shelfStr).replace(/[^\d,.]/g, '').replace(',', '.')) : NaN;
+  if(d.economyAmount > 0){
+    if(!isNaN(shelf)) return `<span class="item-normal">prix normal ${fmt(shelf + d.economyAmount)}</span>`;
+    if(d.unit === 'un') return `<span class="item-normal">prix normal ${fmt(d.price + d.economyAmount)}</span>`;
+    if(d.economyPct > 0 && d.economyPct < 90) return `<span class="item-normal">prix normal ~${fmt(d.price / (1 - d.economyPct / 100))}/${d.unit}</span>`;
+  }
+  if(d.medianPrice !== undefined && d.historyCount >= 2)
+    return `<span class="item-normal">prix habituel ~${fmt(d.medianPrice)}${d.unit === 'un' ? '' : '/' + d.unit} (${d.historyCount} relevés)</span>`;
+  if(d.avgPrice !== undefined)
+    return `<span class="item-normal">prix habituel ~${fmt(d.avgPrice)}${d.unit === 'un' ? '' : '/' + d.unit}</span>`;
+  return '';
+}
+
 function priceItemHTML(d, bestSet){
   const { store, displayName } = splitStoreFromName(d.name, d.store);
   const validity = extractValidityDate(d.format);
@@ -1939,6 +1960,7 @@ function priceItemHTML(d, bestSet){
     ${dealBadge ? '' : (promoCheckHTML(d) || claimBadgeHTML(d))}
     ${bestSet && bestSet.has(d) ? `<span class="best-unit-badge">💰 Meilleur prix au ${comparableUnitPrice(d).base}</span>` : ''}
     ${economyHtml}
+    ${normalPriceHTML(d)}
     ${couponBadgeHTML(d, store, displayName)}
     ${dateLabel ? `<span class="item-date">${dateLabel}</span>` : ''}
     <span class="item-store">${store}</span>
