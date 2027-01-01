@@ -46,15 +46,6 @@
     "note": "GoCoupons (remise en argent, compte + facture requis) - Tous les détaillants majeurs"
   },
   {
-    "titre": "Exceldor de l’un des produits de la gamme de poulet frais Exceldor",
-    "mots": "Exceldor poulet",
-    "valeur": 3.0,
-    "expire": "2026-12-31",
-    "magasin": "",
-    "lien": "https://www.gocoupons.ca/coupons/365",
-    "note": "GoCoupons (remise en argent, compte + facture requis) - IGA QC, Metro Qc, Super C, Pasquier"
-  },
-  {
     "titre": "Lily & Jax de nourriture pour chien Lily & Jax saumon ou agneau",
     "mots": "Lily Jax",
     "valeur": 3.0,
@@ -109,30 +100,12 @@
     "note": "GoCoupons (remise en argent, compte + facture requis) - Tous les détaillants majeurs"
   },
   {
-    "titre": "Cascades de papier hygiénique Cascades Fluff Excellence 12 ou 24 rouleaux",
-    "mots": "Cascades hygienique",
-    "valeur": 2.0,
-    "expire": "2026-12-31",
-    "magasin": "",
-    "lien": "https://www.gocoupons.ca/coupons/406",
-    "note": "GoCoupons (remise en argent, compte + facture requis) - Tous les détaillants majeurs"
-  },
-  {
     "titre": "Stefano Faita de vin ou Spritz Aperitivo Stefano",
     "mots": "Stefano Faita",
     "valeur": 2.0,
     "expire": "2027-05-31",
     "magasin": "",
     "lien": "https://www.gocoupons.ca/coupons/399",
-    "note": "GoCoupons (remise en argent, compte + facture requis) - Tous les détaillants majeurs"
-  },
-  {
-    "titre": "Natural Delights de dattes Medjool Bard Valley Natural Delights",
-    "mots": "Natural Delights",
-    "valeur": 2.0,
-    "expire": "2026-12-31",
-    "magasin": "",
-    "lien": "https://www.gocoupons.ca/coupons/398",
     "note": "GoCoupons (remise en argent, compte + facture requis) - Tous les détaillants majeurs"
   },
   {
@@ -179,24 +152,6 @@
     "magasin": "",
     "lien": "https://www.gocoupons.ca/coupons/345",
     "note": "GoCoupons (remise en argent, compte + facture requis) - IGA QC, Metro Qc, Provigo, Maxi, Marché Express"
-  },
-  {
-    "titre": "Le Grand d'une sauce Mac 'N Cheeze Le Grand",
-    "mots": "Le Grand",
-    "valeur": 1.0,
-    "expire": "2026-12-31",
-    "magasin": "",
-    "lien": "https://www.gocoupons.ca/coupons/343",
-    "note": "GoCoupons (remise en argent, compte + facture requis) - IGA QC, Metro Qc, Super C, Provigo, Loblaws, Maxi, Sobeys, Pasquier, Metro ON, Avril, Tau, La Moisson, La boite à Grains, Aubut, Valmont"
-  },
-  {
-    "titre": "Le Grand d'un pesto olives et jalapeños Le Grand",
-    "mots": "Le Grand",
-    "valeur": 1.0,
-    "expire": "2026-12-31",
-    "magasin": "",
-    "lien": "https://www.gocoupons.ca/coupons/342",
-    "note": "GoCoupons (remise en argent, compte + facture requis) - IGA QC, Metro Qc, Super C, Provigo, Loblaws, Maxi, Sobeys, Pasquier, Metro ON, Avril, Tau, La Moisson"
   },
   {
     "titre": "Morille Québec d'une boîte de champignons séchés Morille Québec 14g ou 95g",
